@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maco Logistics - ERP Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Burger Menu Button -->
+    <button class="navbar-toggler" type="button" onclick="toggleSidebar()">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-2 d-md-block sidebar" id="sidebar">
+                <div class="position-sticky pt-3">
+                    <h5 class="text-white text-center mb-4">Maco Logistics</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a href="#" class="nav-link active" onclick="showModule('dashboard')">Dashboard</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link" onclick="showModule('inventory')">Inventory</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link" onclick="showModule('dealers')">Dealers</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link" onclick="showModule('sales')">Sales</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link" onclick="showModule('orders')">Orders</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link" onclick="showModule('invoices')">Invoices</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link" onclick="showModule('banking')">Banking</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link" onclick="showModule('reports')">Reports</a></li>
+                        <li class="nav-item"><a href="#" class="nav-link" onclick="showModule('notifications')">Notifications</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-10 ms-sm-auto content-area">
+                
+                <!-- Dashboard Module -->
+                <div id="dashboard" class="module-section active">
+                    <h2>Dashboard</h2>
+                    <div class="row mt-4">
+                        <div class="col-md-3 mb-3">
+                            <div class="card stat-card">
+                                <div class="card-body">
+                                    <h6 class="text-muted">Today's Sales</h6>
+                                    <h3 id="todaySales">Rs. 0</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card stat-card">
+                                <div class="card-body">
+                                    <h6 class="text-muted">Cash Collected</h6>
+                                    <h3 id="cashCollected">Rs. 0</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card stat-card">
+                                <div class="card-body">
+                                    <h6 class="text-muted">Pending Orders</h6>
+                                    <h3 id="pendingOrders">0</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card stat-card">
+                                <div class="card-body">
+                                    <h6 class="text-muted">Overdue Payments</h6>
+                                    <h3 id="overduePayments">Rs. 0</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory Module -->
+                <div id="inventory" class="module-section">
+                    <h2>Inventory Management</h2>
+                    <button class="btn btn-primary mt-3" onclick="showAddProductForm()">Add Product</button>
+                    
+                    <div id="addProductForm" style="display:none;" class="card mt-3">
+                        <div class="card-body">
+                            <h5>Add New Product</h5>
+                            <form id="productForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-2">
+                                        <label>Product Name</label>
+                                        <input type="text" class="form-control" id="productName" required>
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <label>SKU</label>
+                                        <input type="text" class="form-control" id="productSKU" required>
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <label>Purchase Price</label>
+                                        <input type="number" class="form-control" id="purchasePrice" required>
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <label>Sale Price</label>
+                                        <input type="number" class="form-control" id="salePrice" required>
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <label>Initial Stock</label>
+                                        <input type="number" class="form-control" id="initialStock" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-success mt-2">Save Product</button>
+                                <button type="button" class="btn btn-secondary mt-2" onclick="hideAddProductForm()">Cancel</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h5>Product List</h5>
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>SKU</th>
+                                        <th>Product Name</th>
+                                        <th>Purchase Price</th>
+                                        <th>Sale Price</th>
+                                        <th>Stock</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productList"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dealers Module -->
+                <div id="dealers" class="module-section">
+                    <h2>Dealers & Customers</h2>
+                    <button class="btn btn-primary mt-3" onclick="showAddDealerForm()">Add Dealer</button>
+                    
+                    <div id="addDealerForm" style="display:none;" class="card mt-3">
+                        <div class="card-body">
+                            <h5>Add New Dealer</h5>
+                            <form id="dealerForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-2">
+                                        <label>Dealer Name</label>
+                                        <input type="text" class="form-control" id="dealerName" required>
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <label>Phone</label>
+                                        <input type="tel" class="form-control" id="dealerPhone" required>
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <label>Address</label>
+                                        <input type="text" class="form-control" id="dealerAddress">
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <label>Area</label>
+                                        <input type="text" class="form-control" id="dealerArea">
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <label>Credit Limit</label>
+                                        <input type="number" class="form-control" id="creditLimit" required>
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <label>Type</label>
+                                        <select class="form-control" id="dealerType">
+                                            <option value="taxable">Taxable</option>
+                                            <option value="non-taxable">Non-Taxable</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <label>Salesman</label>
+                                        <input type="text" class="form-control" id="dealerSalesman">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-success mt-2">Save Dealer</button>
+                                <button type="button" class="btn btn-secondary mt-2" onclick="hideAddDealerForm()">Cancel</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h5>Dealer List</h5>
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Phone</th>
+                                        <th>Area</th>
+                                        <th>Credit Limit</th>
+                                        <th>Type</th>
+                                        <th>Salesman</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dealerList"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales Module -->
+                <div id="sales" class="module-section">
+                    <h2>Sales & Recovery</h2>
+                    <button class="btn btn-primary mt-3" onclick="showAddSaleForm()">Record Sale</button>
+                    
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h5>Recent Sales</h5>
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Invoice #</th>
+                                        <th>Dealer</th>
+                                        <th>Amount</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="salesList"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders Module -->
+                <div id="orders" class="module-section">
+                    <h2>Orders & Delivery</h2>
+                    <button class="btn btn-primary mt-3" onclick="showAddOrderForm()">New Order</button>
+                    
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h5>Order List</h5>
+                            <div class="btn-group mb-3" role="group">
+                                <button class="btn btn-outline-primary" onclick="filterOrders('all')">All</button>
+                                <button class="btn btn-outline-warning" onclick="filterOrders('pending')">Pending</button>
+                                <button class="btn btn-outline-success" onclick="filterOrders('delivered')">Delivered</button>
+                            </div>
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Order #</th>
+                                        <th>Date</th>
+                                        <th>Dealer</th>
+                                        <th>Products</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orderList"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invoices Module -->
+                <div id="invoices" class="module-section">
+                    <h2>Invoices & Slips</h2>
+                    <button class="btn btn-primary mt-3" onclick="generateInvoice()">Generate Invoice</button>
+                    <button class="btn btn-success mt-3" onclick="generateCashSlip()">Cash Receipt Slip</button>
+                    
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h5>Recent Invoices</h5>
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Invoice #</th>
+                                        <th>Date</th>
+                                        <th>Customer</th>
+                                        <th>Amount</th>
+                                        <th>Type</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="invoiceList"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banking Module -->
+                <div id="banking" class="module-section">
+                    <h2>Bank & Ledger</h2>
+                    <button class="btn btn-primary mt-3" onclick="showAddBankForm()">Add Bank Account</button>
+                    
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h5>Bank Accounts</h5>
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Bank Name</th>
+                                        <th>Account #</th>
+                                        <th>Balance</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bankList"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Module -->
+                <div id="reports" class="module-section">
+                    <h2>Reports & Accounting</h2>
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6>Sales Reports</h6>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="generateReport('sales')">Generate</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6>Stock Report</h6>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="generateReport('stock')">Generate</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6>Ageing Report</h6>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="generateReport('ageing')">Generate</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6>Profit & Loss</h6>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="generateReport('pl')">Generate</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6>Balance Sheet</h6>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="generateReport('balance')">Generate</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6>Ledger Report</h6>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="generateReport('ledger')">Generate</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Module -->
+                <div id="notifications" class="module-section">
+                    <h2>Notifications & Alerts</h2>
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h5>Recent Notifications</h5>
+                            <ul class="list-group" id="notificationList">
+                                <li class="list-group-item">No notifications</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
